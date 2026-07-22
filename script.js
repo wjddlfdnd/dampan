@@ -1364,25 +1364,22 @@ async function handleSearch(event) {
     setStatus("Riot API 데이터로 추천을 갱신했습니다.");
   } catch (error) {
     if (API_ENABLED && error.code === "NO_RIOT_KEY") {
-      state.summoner = null;
-      setStatus("Riot API ?ㅺ? ?놁뼱 ?ㅼ젣 怨꾩젙??寃利앺븷 ???놁뒿?덈떎. .env??RIOT_API_KEY瑜??ｊ퀬 ?ㅼ떆 ?ㅽ뻾?댁＜?몄슂.", true);
-      setView("search");
-      return;
-    }
-    if (API_ENABLED && (error.code === "ACCOUNT_NOT_FOUND" || error.status === 404)) {
+      state.summoner = fallbackSummoner(state.lastRiotId, region);
+      setStatus("Riot API 키가 없어 예시 전적 기반으로 추천을 표시합니다.", true);
+    } else if (API_ENABLED && (error.code === "ACCOUNT_NOT_FOUND" || error.status === 404)) {
       state.summoner = null;
       setStatus("존재하지 않는 Riot ID입니다. 게임이름#태그라인을 확인해주세요.", true);
       setView("search");
       return;
-    }
-    if (API_ENABLED && (error.code === "RIOT_KEY_INVALID" || error.status === 401 || error.status === 403)) {
+    } else if (API_ENABLED && (error.code === "RIOT_KEY_INVALID" || error.status === 401 || error.status === 403)) {
       state.summoner = null;
       setStatus("Riot API ?ㅺ? 留뚮즺?섏뿀嫄곕굹 沅뚰븳???놁뒿?덈떎. ???ㅻ줈 援먯껜?댁＜?몄슂.", true);
       setView("search");
       return;
+    } else {
+      state.summoner = fallbackSummoner(state.lastRiotId, region);
+      setStatus("로컬 파일 모드에서는 예시 전적 기반으로 추천을 표시합니다.", true);
     }
-    state.summoner = fallbackSummoner(state.lastRiotId, region);
-    setStatus("로컬 파일 모드에서는 예시 전적 기반으로 추천을 표시합니다.", true);
   }
 
   buildRecommendations();

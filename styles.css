@@ -25,6 +25,7 @@
 html {
   min-height: 100%;
   background: #171619;
+  overflow: hidden;
 }
 
 body {
@@ -33,6 +34,7 @@ body {
   color: var(--text);
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: #171619;
+  overflow: hidden;
 }
 
 button {
@@ -51,12 +53,14 @@ button {
 }
 
 .stage-shell {
+  width: 100vw;
+  height: 100dvh;
   min-height: 100dvh;
   display: block;
   padding-top: var(--stage-top);
   padding-left: var(--stage-left);
   padding-bottom: 24px;
-  overflow: auto;
+  overflow: hidden;
 }
 
 .stage {
@@ -1172,12 +1176,15 @@ p {
   body {
     background: var(--bg);
     overflow-x: hidden;
+    overflow-y: auto;
   }
 
   .stage-shell {
     width: 100%;
+    height: auto;
     padding: 0;
     overflow-x: hidden;
+    overflow-y: auto;
   }
 
   .stage {
