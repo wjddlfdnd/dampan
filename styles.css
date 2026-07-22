@@ -46,6 +46,7 @@ button {
 .brand-submit:focus-visible,
 .field-control:focus-visible,
 .side-home:focus-visible,
+.detail-back:focus-visible,
 .champion-card:focus-visible,
 .champion-token:focus-visible {
   outline: 2px solid var(--accent);
@@ -751,6 +752,31 @@ p {
   inset: 0 0 0 160px;
 }
 
+.detail-back {
+  position: absolute;
+  z-index: 5;
+  top: 44px;
+  left: 44px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(187, 163, 197, 0.44);
+  border-radius: 50%;
+  color: var(--text);
+  background: rgba(60, 60, 60, 0.86);
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.detail-back:hover {
+  transform: translateX(-2px);
+  border-color: var(--accent);
+  background: rgba(142, 87, 202, 0.32);
+}
+
 .hero-detail {
   position: absolute;
   top: 104px;
@@ -1331,6 +1357,14 @@ p {
     gap: 20px;
   }
 
+  .detail-back {
+    position: static;
+    order: 1;
+    width: 44px;
+    height: 44px;
+    font-size: 34px;
+  }
+
   .dashboard-top {
     display: grid;
     gap: 16px;
@@ -1518,7 +1552,7 @@ p {
 
   .hero-detail {
     position: static;
-    order: 2;
+    order: 3;
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr);
     align-items: end;

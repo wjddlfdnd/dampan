@@ -521,14 +521,12 @@ function setView(view) {
 }
 
 function updateStageScale() {
-  const horizontal = (window.innerWidth - 16) / 1920;
-  const vertical = (window.innerHeight - 16) / 1080;
+  const horizontal = window.innerWidth / 1920;
+  const vertical = window.innerHeight / 1080;
   const scale = Math.min(horizontal, vertical, 1);
-  const stageLeft = Math.max((window.innerWidth - 1920 * scale) / 2, 8);
-  const stageTop = Math.max((window.innerHeight - 1080 * scale) / 2, 8);
   document.documentElement.style.setProperty("--stage-scale", String(scale));
-  document.documentElement.style.setProperty("--stage-left", `${stageLeft}px`);
-  document.documentElement.style.setProperty("--stage-top", `${stageTop}px`);
+  document.documentElement.style.setProperty("--stage-left", "0px");
+  document.documentElement.style.setProperty("--stage-top", "0px");
 }
 
 function setStatus(message, isError = false) {
