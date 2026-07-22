@@ -1,0 +1,222 @@
+{
+  "Zed": [
+    {
+      "key": "Q",
+      "name": "예리한 표창",
+      "file": "assets/skills/Zed/Q.png"
+    },
+    {
+      "key": "W",
+      "name": "살아있는 그림자",
+      "file": "assets/skills/Zed/W.png"
+    },
+    {
+      "key": "E",
+      "name": "그림자 베기",
+      "file": "assets/skills/Zed/E.png"
+    },
+    {
+      "key": "R",
+      "name": "죽음의 표식",
+      "file": "assets/skills/Zed/R.png"
+    }
+  ],
+  "Leblanc": [
+    {
+      "key": "Q",
+      "name": "악의의 인장",
+      "file": "assets/skills/Leblanc/Q.png"
+    },
+    {
+      "key": "W",
+      "name": "왜곡",
+      "file": "assets/skills/Leblanc/W.png"
+    },
+    {
+      "key": "E",
+      "name": "환영 사슬",
+      "file": "assets/skills/Leblanc/E.png"
+    },
+    {
+      "key": "R",
+      "name": "모방",
+      "file": "assets/skills/Leblanc/R.png"
+    }
+  ],
+  "Kaisa": [
+    {
+      "key": "Q",
+      "name": "이케시아 폭우",
+      "file": "assets/skills/Kaisa/Q.png"
+    },
+    {
+      "key": "W",
+      "name": "공허추적자",
+      "file": "assets/skills/Kaisa/W.png"
+    },
+    {
+      "key": "E",
+      "name": "고속 충전",
+      "file": "assets/skills/Kaisa/E.png"
+    },
+    {
+      "key": "R",
+      "name": "사냥본능",
+      "file": "assets/skills/Kaisa/R.png"
+    }
+  ],
+  "Vayne": [
+    {
+      "key": "Q",
+      "name": "구르기",
+      "file": "assets/skills/Vayne/Q.png"
+    },
+    {
+      "key": "W",
+      "name": "은화살",
+      "file": "assets/skills/Vayne/W.png"
+    },
+    {
+      "key": "E",
+      "name": "선고",
+      "file": "assets/skills/Vayne/E.png"
+    },
+    {
+      "key": "R",
+      "name": "결전의 시간",
+      "file": "assets/skills/Vayne/R.png"
+    }
+  ],
+  "Volibear": [
+    {
+      "key": "Q",
+      "name": "번개 강타",
+      "file": "assets/skills/Volibear/Q.png"
+    },
+    {
+      "key": "W",
+      "name": "광란의 상처",
+      "file": "assets/skills/Volibear/W.png"
+    },
+    {
+      "key": "E",
+      "name": "천공 분열",
+      "file": "assets/skills/Volibear/E.png"
+    },
+    {
+      "key": "R",
+      "name": "폭풍을 부르는 자",
+      "file": "assets/skills/Volibear/R.png"
+    }
+  ],
+  "Lux": [
+    {
+      "key": "Q",
+      "name": "빛의 속박",
+      "file": "assets/skills/Lux/Q.png"
+    },
+    {
+      "key": "W",
+      "name": "프리즘 보호막",
+      "file": "assets/skills/Lux/W.png"
+    },
+    {
+      "key": "E",
+      "name": "광휘의 특이점",
+      "file": "assets/skills/Lux/E.png"
+    },
+    {
+      "key": "R",
+      "name": "최후의 섬광",
+      "file": "assets/skills/Lux/R.png"
+    }
+  ],
+  "Ahri": [
+    {
+      "key": "Q",
+      "name": "현혹의 구슬",
+      "file": "assets/skills/Ahri/Q.png"
+    },
+    {
+      "key": "W",
+      "name": "여우불",
+      "file": "assets/skills/Ahri/W.png"
+    },
+    {
+      "key": "E",
+      "name": "매혹",
+      "file": "assets/skills/Ahri/E.png"
+    },
+    {
+      "key": "R",
+      "name": "혼령 질주",
+      "file": "assets/skills/Ahri/R.png"
+    }
+  ],
+  "Jinx": [
+    {
+      "key": "Q",
+      "name": "휘릭휘릭!",
+      "file": "assets/skills/Jinx/Q.png"
+    },
+    {
+      "key": "W",
+      "name": "빠직!",
+      "file": "assets/skills/Jinx/W.png"
+    },
+    {
+      "key": "E",
+      "name": "와작와작 뻥!",
+      "file": "assets/skills/Jinx/E.png"
+    },
+    {
+      "key": "R",
+      "name": "초강력 초토화 로켓!",
+      "file": "assets/skills/Jinx/R.png"
+    }
+  ],
+  "Blitzcrank": [
+    {
+      "key": "Q",
+      "name": "로켓 손",
+      "file": "assets/skills/Blitzcrank/Q.png"
+    },
+    {
+      "key": "W",
+      "name": "폭주",
+      "file": "assets/skills/Blitzcrank/W.png"
+    },
+    {
+      "key": "E",
+      "name": "강철 주먹",
+      "file": "assets/skills/Blitzcrank/E.png"
+    },
+    {
+      "key": "R",
+      "name": "정전기장",
+      "file": "assets/skills/Blitzcrank/R.png"
+    }
+  ],
+  "LeeSin": [
+    {
+      "key": "Q",
+      "name": "음파 / 공명의 일격",
+      "file": "assets/skills/LeeSin/Q.png"
+    },
+    {
+      "key": "W",
+      "name": "방호 / 강철의 의지",
+      "file": "assets/skills/LeeSin/W.png"
+    },
+    {
+      "key": "E",
+      "name": "폭풍/무력화",
+      "file": "assets/skills/LeeSin/E.png"
+    },
+    {
+      "key": "R",
+      "name": "용의 분노",
+      "file": "assets/skills/LeeSin/R.png"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "1": {
+    "name": "Cleanse",
+    "file": "cleanse.png"
+  },
+  "3": {
+    "name": "Exhaust",
+    "file": "exhaust.png"
+  },
+  "4": {
+    "name": "Flash",
+    "file": "flash.png"
+  },
+  "6": {
+    "name": "Ghost",
+    "file": "ghost.png"
+  },
+  "7": {
+    "name": "Heal",
+    "file": "heal.png"
+  },
+  "11": {
+    "name": "Smite",
+    "file": "smite.png"
+  },
+  "12": {
+    "name": "Teleport",
+    "file": "teleport.png"
+  },
+  "14": {
+    "name": "Ignite",
+    "file": "ignite.png"
+  },
+  "21": {
+    "name": "Barrier",
+    "file": "barrier.png"
+  }
+}

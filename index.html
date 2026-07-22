@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="담모 - Riot ID 기반 롤 챔피언 추천 화면"
+    />
+    <title>담모</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage-shell">
+      <section class="stage is-active" id="view-search" aria-label="유저 아이디 검색">
+        <aside class="side-rail">
+          <button class="pixel-logo side-home is-active" type="button" data-target="search" aria-label="홈">
+            담판<br />모함
+          </button>
+          <nav class="rail-nav" aria-label="화면 이동">
+            <button class="rail-button is-active" type="button" data-target="search" aria-label="홈">
+              <span class="home-glyph" aria-hidden="true"></span>
+            </button>
+            <button class="rail-button" type="button" data-target="recommend" aria-label="추천">
+              <span class="helmet-glyph" aria-hidden="true"></span>
+            </button>
+          </nav>
+        </aside>
+
+        <div class="landing-stack">
+          <div class="giant-logo" aria-label="담판모함">담판<br />모함</div>
+          <form class="landing-search" id="summoner-form" aria-label="Riot ID 검색">
+            <label class="select-field">
+              <span class="field-label">지역</span>
+              <select class="field-control" id="region-select" name="region">
+                <option value="kr" selected>Korea</option>
+                <option value="na1">NA</option>
+                <option value="euw1">EUW</option>
+                <option value="jp1">Japan</option>
+              </select>
+            </label>
+            <span class="divider"></span>
+            <label class="query-field">
+              <span class="field-label">검색</span>
+              <input
+                class="field-control"
+                id="riot-id-input"
+                name="riotId"
+                autocomplete="off"
+                placeholder="Riot ID 입력 예: Hide on bush#KR1"
+              />
+            </label>
+            <button class="brand-submit" type="submit">담모</button>
+          </form>
+          <p class="status-text" id="search-status">
+            Riot API 키가 없어도 챔피언 추천 화면은 Data Dragon 기준으로 동작합니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="stage" id="view-recommend" aria-label="롤 챔피언 추천">
+        <aside class="side-rail">
+          <button class="pixel-logo side-home" type="button" data-target="search" aria-label="홈">
+            담판<br />모함
+          </button>
+          <nav class="rail-nav" aria-label="화면 이동">
+            <button class="rail-button" type="button" data-target="search" aria-label="홈">
+              <span class="home-glyph" aria-hidden="true"></span>
+            </button>
+            <button class="rail-button is-active" type="button" data-target="recommend" aria-label="추천">
+              <span class="helmet-glyph" aria-hidden="true"></span>
+            </button>
+          </nav>
+        </aside>
+
+        <div class="recommend-layout">
+          <header class="dashboard-top">
+            <div class="profile-summary">
+              <img class="profile-avatar" id="profile-avatar" src="" alt="프로필 아이콘" />
+              <div>
+                <p class="server" id="profile-region">KR 1</p>
+                <h1 id="profile-name">아이디</h1>
+                <p><span class="gold" id="profile-tier">Unranked</span> <span class="muted" id="profile-lp">0LP</span></p>
+              </div>
+            </div>
+            <form class="search-pill compact-search" id="recommend-search" aria-label="Riot ID 다시 검색">
+              <span class="search-glyph" aria-hidden="true"></span>
+              <span class="pill-divider"></span>
+              <input id="recommend-input" autocomplete="off" placeholder="본인 아이디, 본인 닉네임, ..." />
+              <button type="submit">담모</button>
+            </form>
+          </header>
+
+          <section class="metric-grid">
+            <article class="panel carousel">
+              <h2>추천 챔피언</h2>
+              <div class="carousel-row">
+                <button class="arrow-button" type="button" data-carousel="recommended" data-dir="-1" aria-label="이전 추천">‹</button>
+                <div class="champion-strip" id="recommended-strip"></div>
+                <button class="arrow-button" type="button" data-carousel="recommended" data-dir="1" aria-label="다음 추천">›</button>
+              </div>
+              <div class="dots" id="recommended-dots"><span></span><span></span><span></span></div>
+            </article>
+            <article class="panel carousel">
+              <h2>시즌 모스트 챔피언</h2>
+              <div class="carousel-row">
+                <button class="arrow-button" type="button" data-carousel="most" data-dir="-1" aria-label="이전 모스트">‹</button>
+                <div class="champion-strip" id="most-strip"></div>
+                <button class="arrow-button" type="button" data-carousel="most" data-dir="1" aria-label="다음 모스트">›</button>
+              </div>
+              <div class="dots" id="most-dots"><span></span><span></span><span></span></div>
+            </article>
+            <article class="panel lane-panel">
+              <h2>주 라인분석</h2>
+              <div id="lane-analysis"></div>
+            </article>
+          </section>
+
+          <section class="champion-cards" id="champion-cards" aria-label="추천 챔피언 카드"></section>
+        </div>
+      </section>
+
+      <section class="stage" id="view-detail" aria-label="챔피언 상세">
+        <aside class="side-rail">
+          <button class="pixel-logo side-home" type="button" data-target="search" aria-label="홈">
+            담판<br />모함
+          </button>
+          <nav class="rail-nav" aria-label="화면 이동">
+            <button class="rail-button" type="button" data-target="search" aria-label="홈">
+              <span class="home-glyph" aria-hidden="true"></span>
+            </button>
+            <button class="rail-button is-active" type="button" data-target="recommend" aria-label="추천">
+              <span class="helmet-glyph" aria-hidden="true"></span>
+            </button>
+          </nav>
+        </aside>
+
+        <div class="detail-layout">
+          <section class="hero-detail">
+            <img class="hero-splash" id="detail-splash" src="" alt="챔피언 일러스트" />
+            <div class="hero-copy">
+              <p id="detail-tier">추천 챔피언</p>
+              <h1 id="detail-name">챔피언</h1>
+              <p class="champion-summary" id="detail-summary" hidden></p>
+              <div class="detail-inline">
+                <div>
+                  <h2>스펠</h2>
+                  <div class="icon-row" id="spell-row"></div>
+                </div>
+                <div>
+                  <h2>스킬 빌드</h2>
+                  <div class="skill-icons" id="skill-icons"></div>
+                  <div class="skill-names" id="skill-names"></div>
+                  <div class="skill-order" id="skill-order">Q W E R</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="detail-search-stack">
+            <form class="search-pill compact-search" id="detail-search" aria-label="상세 화면 검색">
+              <span class="search-glyph" aria-hidden="true"></span>
+              <span class="pill-divider"></span>
+              <input id="detail-input" autocomplete="off" placeholder="본인 아이디, 본인 닉네임, ..." />
+              <button type="submit">담모</button>
+            </form>
+            <div class="role-tabs" id="role-tabs" aria-label="챔피언 포지션"></div>
+          </div>
+
+          <section class="detail-panels">
+            <article class="info-panel start-items">
+              <h2>시작 아이템</h2>
+              <div class="icon-row" id="start-items"></div>
+            </article>
+            <article class="info-panel recommend-items">
+              <h2>추천 아이템</h2>
+              <div class="icon-row" id="recommend-items"></div>
+            </article>
+            <article class="info-panel core-items">
+              <h2>코어 아이템</h2>
+              <div class="icon-row" id="core-items"></div>
+            </article>
+            <article class="info-panel build-panel">
+              <h2>추천 아이템 빌드</h2>
+              <div id="build-list"></div>
+            </article>
+            <article class="info-panel boots-panel">
+              <h2>신발</h2>
+              <div id="boots-list"></div>
+            </article>
+          </section>
+
+          <aside class="rune-panel" aria-label="룬">
+            <div class="rune-summary" id="rune-summary"></div>
+            <div class="rune-tabs" id="rune-tabs"></div>
+            <div class="rune-grid" id="rune-grid"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
