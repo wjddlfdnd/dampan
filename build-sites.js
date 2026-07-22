@@ -16,14 +16,22 @@ for (const file of files) {
 fs.cpSync(path.join(root, "assets"), path.join(dist, "assets"), { recursive: true });
 fs.copyFileSync(path.join(root, ".openai", "hosting.json"), path.join(dist, ".openai", "hosting.json"));
 
+const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
+
 fs.writeFileSync(
   path.join(dist, "server", "index.js"),
-  `export default {
+  `const INDEX_HTML = ${JSON.stringify(indexHtml)};
+
+export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === "/") {
-      url.pathname = "/index.html";
-      return env.ASSETS.fetch(new Request(url, request));
+    if (url.pathname === "/" || url.pathname === "/index.html") {
+      return new Response(INDEX_HTML, {
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          "cache-control": "no-cache"
+        }
+      });
     }
     return env.ASSETS.fetch(request);
   }
